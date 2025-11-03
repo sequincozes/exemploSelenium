@@ -1,0 +1,36 @@
+
+plugins {
+    id 'java'
+}
+
+// Versão mais recente do JUnit 5
+def junitVersion = '5.10.1'
+// Versão mais recente do Selenium
+def seleniumVersion = '4.25.0'
+// Versão mais recente do WebDriverManager
+def webDriverManagerVersion = '5.9.2'
+
+group = 'org.example'
+version = '1.0-SNAPSHOT'
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    // Selenium WebDriver para automação
+    testImplementation "org.seleniumhq.selenium:selenium-java:${seleniumVersion}"
+
+    // JUnit Jupiter (JUnit 5) para escrever os testes
+    testImplementation "org.junit.jupiter:junit-jupiter-api:${junitVersion}"
+    testRuntimeOnly "org.junit.jupiter:junit-jupiter-engine:${junitVersion}"
+
+    // WebDriverManager para gerenciar o ChromeDriver automaticamente
+    testImplementation "io.github.bonigarcia:webdrivermanager:${webDriverManagerVersion}"
+
+}
+
+// Configuração do plugin de testes para rodar testes JUnit 5
+test {
+    useJUnitPlatform()
+}
